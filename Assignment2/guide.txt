@@ -1,54 +1,28 @@
 ASSIGNMENT
+
 TITLE: Develop a Distributed Application using CORBA (String Reverse) – LINUX
 
----
-ALWAYS OPEN THE TERMINAL IN THE  PROJECT FOLDER
 
-## PROJECT FILES
 
 ReverseClient.java
 ReverseServer.java
 ReverseImpl.java
 ReverseModule.idl
 
----
 
-1. idlj -fall ReverseModule.idl
-2. javac *.java ReverseModule/*.java
-3. orbd -ORBInitialPort 1050
+
+
+idlj -fall ReverseModule.idl
+javac *.java ReverseModule/*.java
+orbd -ORBInitialPort 1050
 
 {upar k teen commands terminal 0 mev run honge.}
 
-4. java ReverseServer {terminal 1}
-5. java ReverseClient {terminal 2}
 
----
+java ReverseServer -ORBInitialPort 1050 -ORBInitialHost localhost {terminal 1}
+java ReverseClient -ORBInitialPort 1050 -ORBInitialHost localhost {terminal 2}
 
-## WORKING FLOW
 
-Client → ORB → Naming Service (ORBD)
-→ Server Object → Process → Return Result
 
----
 
-## IMPORTANT NOTES
-
-1. Run all commands from SAME directory
-2. Always start ORBD before server
-3. Server must run before client
-4. Keep ORBD terminal running
-5. Java version should be 8 (CORBA removed in newer versions)
-
----
-
-## COMMON ERRORS
-
-Error: idlj command not found
-→ Install JDK 8
-
-Error: Connection refused
-→ Start ORBD first
-
-Error: Naming error
-→ Check port (1050) and host
 
